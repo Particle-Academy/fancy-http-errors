@@ -14,9 +14,8 @@ npm install @particle-academy/fancy-http-errors
 
 ## Find it on the Fancy MCP server
 
-Not listed on the Fancy MCP catalog server
-(`https://ui.particle.academy/mcp`, MCP id `fancy-ui`) yet; it appears there
-once published. Look for it later with `search-backend-packages` or
+Listed on the Fancy MCP catalog server (`https://ui.particle.academy/mcp`,
+MCP id `fancy-ui`). Find it with `search-backend-packages` or
 `search-components`. The server-side packages that write the Fancy error
 envelope are `particle-academy/fancy-http-guard` (Laravel) and
 `fancy-http-guard` (Python, FastAPI / Starlette).
