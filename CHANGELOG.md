@@ -10,9 +10,29 @@ promising otherwise until 1.0.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
+### Added
+
+- **A route's own 413 message is shown.** A Fancy guard from 0.3.0 can send its own
+  words for `body_too_large` (`bodyTooLargeMessage`), and marks them with
+  `customMessage: true` in the envelope. `sentence` is then that message, as plain
+  text, cleaned and cut at this client's `maxMessageLength`.
+  - Only `body_too_large` reads the field, only the boolean `true` counts, and a
+    5xx still never shows server text.
+  - **Nothing to do.** Without the field the sentence is rebuilt from `limit`, as
+    before. If you override `body_too_large` in `messages`, your override still
+    wins; the function form receives the route's message as `sentence`.
+
 ### Changed
 
-- **Docs:** the README and `AGENTS.md` say this package is on the Fancy MCP catalog server, which it is. No code changed; nothing to do.
+- `envelope.schema.json` is fancy-conformance 0.65.0's copy, which allows
+  `customMessage: true`. If you validate responses with the schema, take this copy
+  before a server sets its own message: the older one refuses members it does not
+  know.
+- Tests: conformance pin 0.65.0 (91 rows).
+- **Docs:** the README and `AGENTS.md` say this package is on the Fancy MCP
+  catalog server, which it is. Nothing to do.
 
 ## [0.2.0] - 2026-11-24
 

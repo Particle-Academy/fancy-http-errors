@@ -152,6 +152,37 @@ describe("message hygiene", () => {
   });
 });
 
+describe("a route's own 413 message (customMessage)", () => {
+  const body = (extra: object) =>
+    JSON.stringify({
+      error: "body_too_large",
+      message: "Split the upload into smaller files and try again.",
+      limit: { name: "maxBodyBytes", max: 10485760, actual: 13002342 },
+      requestId: "r-1",
+      ...extra,
+    });
+
+  it("is read from a fetch Response, and cut at this client's own limit", async () => {
+    const res = () => new Response(body({ customMessage: true }), { status: 413 });
+    expect((await normaliseResponse(res()))!.sentence).toBe("Split the upload into smaller files and try again.");
+    expect((await normaliseResponse(res(), { maxMessageLength: 10 }))!.sentence).toBe("Split the…");
+  });
+
+  it("does not add a member to the result", () => {
+    const plain = normalise({ status: 413, headers: {}, body: body({}) })!;
+    const own = normalise({ status: 413, headers: {}, body: body({ customMessage: true }) })!;
+    expect(Object.keys(own)).toEqual(Object.keys(plain));
+  });
+
+  it("the app's `messages` override still has the last word", () => {
+    const r = normalise(
+      { status: 413, headers: {}, body: body({ customMessage: true }) },
+      { messages: { body_too_large: (c) => `${c.limit!.max}: ${c.sentence}` } },
+    )!;
+    expect(r.sentence).toBe("10485760: Split the upload into smaller files and try again.");
+  });
+});
+
 describe("headers", () => {
   it("are matched case-insensitively", () => {
     const r = normalise({ status: 429, headers: { "Retry-After": "30", "X-Request-ID": "abc" }, body: null })!;

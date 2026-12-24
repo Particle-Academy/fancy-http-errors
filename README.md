@@ -24,6 +24,7 @@ send without it:
 | Server sent | You get |
 |---|---|
 | `{error, message, field?, errors?, limit?, retryAfter?, requestId}` | the code, the sentence, the fields |
+| the same with `customMessage: true`, on `body_too_large` | the route's own message, instead of the sentence built from `limit` |
 | FastAPI `{"detail": "..."}` | that sentence |
 | FastAPI `{"detail": [{loc, msg}]}` (422) | dotted `fields`, "2 fields need attention." |
 | Laravel `{"message", "errors": {field: [...]}}` | the first message per field |

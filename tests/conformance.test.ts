@@ -35,6 +35,6 @@ describe("fancy-conformance http/error-envelope", () => {
     console.log(formatSummary(summary));
     expect(summary.failed, JSON.stringify(summary.results.filter((r) => r.status === "fail"), null, 1)).toBe(0);
     expect(summary.skipped).toBe(0);
-    expect(summary.passed).toBe(82);
+    expect(summary.passed).toBe(91);
   });
 });

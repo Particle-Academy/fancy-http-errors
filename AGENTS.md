@@ -50,6 +50,10 @@ toast(normaliseFailure(e).sentence);
   `maxMessageLength` may send up to 4,000 code points. The default here stays
   300, so pass `{ maxMessageLength: 4000 }` (or what the server allows) to read
   them whole; nothing else about cleaning changes.
+- **A route's own 413 message:** when a Fancy guard sends `customMessage: true` with
+  `body_too_large`, `sentence` is the server's message instead of the one built
+  from `limit`. It is not translated. A `messages.body_too_large` override still
+  wins, and its function form gets the route's message as `sentence`.
 - Helpers: `formatBytes`, `formatDuration`, `sanitise`. The envelope's JSON
   Schema is `@particle-academy/fancy-http-errors/envelope.schema.json`.
 

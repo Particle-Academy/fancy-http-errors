@@ -313,6 +313,7 @@ function normaliseWith(input: Omit<HttpErrorInput, "body"> & { body?: string | n
   let items = 0;
   let firstItem: string | null = null;
   let limit: Limit | null = null;
+  let customSentence = "";
   // Built as entries and turned into an object at the end: assigning a body's
   // key into a plain object lets `__proto__` set the prototype instead.
   const entries = new Map<string, string>();
@@ -325,6 +326,8 @@ function normaliseWith(input: Omit<HttpErrorInput, "body"> & { body?: string | n
     code = b.error;
     serverMessage = b.message;
     limit = asLimit(b.limit);
+    // The route's own words. Exactly `true`, and only for this one code.
+    if (code === "body_too_large" && b.customMessage === true) customSentence = clean(b.message);
     if (Array.isArray(b.errors)) {
       for (const it of b.errors) {
         if (!isObj(it) || typeof it.message !== "string") continue;
@@ -373,6 +376,8 @@ function normaliseWith(input: Omit<HttpErrorInput, "body"> & { body?: string | n
     if (sentence === "") sentence = statusDefaults(422)[1];
   } else if (code === "rate_limited" || status === 429) {
     sentence = "Too many requests. " + (retryAfter === null ? "Try again shortly." : formatDuration(retryAfter));
+  } else if (customSentence !== "") {
+    sentence = customSentence;
   } else if (code === "body_too_large" && limit) {
     sentence = bodyTooLarge(limit);
   } else if (code === "workbook_too_large" && limit) {
